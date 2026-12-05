@@ -34,5 +34,22 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!--
+      Metricool: medición de visitas. Según Metricool, su tracker no usa cookies
+      (datos anónimos y agregados), así que no requiere aviso de consentimiento.
+      Igual se respeta la preferencia del visitante: no se carga si el navegador
+      envía "Do Not Track" o Global Privacy Control. Se carga una sola vez.
+    -->
+    <script>
+      (function () {
+        var w = window, n = navigator, src = "https://tracker.metricool.com/resources/be.js";
+        if (w.__wtMetricool) return;
+        if (n.doNotTrack === "1" || w.doNotTrack === "1" || n.globalPrivacyControl === true) return;
+        if (document.querySelector('script[src="' + src + '"]')) return;
+        w.__wtMetricool = true;
+        function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src=src,c.onreadystatechange=a,c.onload=a,b.appendChild(c)}
+        loadScript(function(){if(w.beTracker&&!w.__wtMetricoolEnviado){w.__wtMetricoolEnviado=true;beTracker.t({hash:"e83867de7b493dc41ab22a88fb95927c"})}});
+      })();
+    </script>
   </body>
 </html>
